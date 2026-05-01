@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>
+  (function () {
+    try {
+      if (location.search.indexOf('desktop') !== -1) return;
+      if (window.matchMedia && window.matchMedia('(max-width: 720px)').matches) {
+        location.replace('mobile.html');
+      }
+    } catch (e) {}
+  })();
+</script>
+<title>Aditya Purandare — Supply Chain & Automation</title>
+<link rel="stylesheet" href="site.css?v=14" />
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" fill="#F7F3EC"/>
+  <g transform="translate(60 60)" fill="none" stroke="#2B2A27" stroke-width="3" stroke-linecap="round">
+    <path d="M0 20 C 20 0, 40 40, 60 20 S 80 0, 80 20"/>
+    <path d="M0 50 C 20 30, 40 70, 60 50 S 80 30, 80 50"/>
+    <circle cx="80" cy="20" r="5" fill="#B44A2E" stroke="none"/>
+  </g>
+  <text x="100" y="160" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#2B2A27" font-style="italic">AP</text>
+</svg>
+</template>
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
+    <path class="ambient-line" d="M-40 180 C 320 80, 640 320, 960 200 S 1500 120, 1680 260"></path>
+    <path class="ambient-line" d="M-40 520 C 280 620, 580 420, 880 560 S 1360 640, 1680 500"></path>
+    <path class="ambient-line" d="M-40 780 C 360 720, 720 860, 1040 760 S 1480 820, 1680 740"></path>
+    <circle class="ambient-dot" r="3"><animateMotion dur="22s" repeatCount="indefinite"><mpath href="#flow1"/></animateMotion></circle>
+    <circle class="ambient-dot" r="2.5" opacity="0.6"><animateMotion dur="28s" repeatCount="indefinite" begin="-6s"><mpath href="#flow2"/></animateMotion></circle>
+    <circle class="ambient-dot" r="2.5" opacity="0.5"><animateMotion dur="34s" repeatCount="indefinite" begin="-14s"><mpath href="#flow3"/></animateMotion></circle>
+    <path id="flow1" d="M-40 180 C 320 80, 640 320, 960 200 S 1500 120, 1680 260" fill="none" stroke="none"></path>
+    <path id="flow2" d="M-40 520 C 280 620, 580 420, 880 560 S 1360 640, 1680 500" fill="none" stroke="none"></path>
+    <path id="flow3" d="M-40 780 C 360 720, 720 860, 1040 760 S 1480 820, 1680 740" fill="none" stroke="none"></path>
+  </svg>
+</div>
+<div class="cursor-halo" id="halo"></div>
+
+<header class="topbar" id="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true" title="status: available"></span>
+      <span>Aditya&nbsp;Purandare</span>
+    </div>
+    <nav class="tabs" role="tablist" id="tabs">
+      <span class="tab-indicator" id="tab-ind"></span>
+      <button class="tab is-active" role="tab" data-panel="overview">Overview</button>
+      <button class="tab" role="tab" data-panel="work">Work</button>
+      <button class="tab" role="tab" data-panel="about">About</button>
+      <button class="tab" role="tab" data-panel="experience">Experience</button>
+      <button class="tab" role="tab" data-panel="contact">Contact</button>
+    </nav>
+    <div class="topbar-right">
+      <div class="status-pill"><span class="mono" id="localclock">—</span></div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="cta-small" href="#" onclick="event.preventDefault(); document.querySelector('[data-panel=contact]').click();">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- Overview -->
+  <section class="panel is-visible" id="panel-overview">
+    <div class="shell">
+      <div class="hero">
+        <div class="hero-eyebrow reveal">
+          <span class="dot"></span>
+          <span>Open to roles · Supply Chain · Automation · Program Mgmt</span>
+        </div>
+        <h1 class="hero-title reveal" data-delay="1">
+          I automate <span class="rotor"><span id="rotor">replenishment</span><span class="rotor-caret"></span></span><br/>
+          so humans plan <em>instead</em>.
+        </h1>
+        <p class="hero-sub reveal" data-delay="2">
+          <strong>Supply Chain Analyst</strong> building ERP-connected planning, replenishment and risk-alert systems across 2,000+ SKUs. I turn reactive spreadsheets into preventative, code-driven pipelines — and the numbers tend to follow.
+        </p>
+        <div class="hero-ctas reveal" data-delay="3">
+          <a class="btn btn-primary" href="#" onclick="event.preventDefault(); document.querySelector('[data-panel=work]').click();">
+            See selected work
+            <span class="arrow"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M5 15 L15 5 M8 5 H15 V12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
+          </a>
+          <a class="btn btn-ghost" href="mailto:aspurand1@gmail.com">Email me</a>
+        </div>
+
+        <div class="hero-meta reveal" data-delay="4">
+          <div class="hero-meta-item"><div class="label">Based</div><div class="value">Los Angeles, CA</div></div>
+          <div class="hero-meta-item"><div class="label">Currently</div><div class="value">Supply Chain Analyst</div></div>
+          <div class="hero-meta-item"><div class="label">Stack</div><div class="value">NetSuite · Python · SQL</div></div>
+          <div class="hero-meta-item"><div class="label">Open to</div><div class="value">Supply Chain Mgr / Program Mgr</div></div>
+        </div>
+      </div>
+
+      <div class="now-wrap">
+        <div class="section-label reveal">Now</div>
+        <div class="now-card reveal" data-delay="1">
+          <div class="avatar">AP</div>
+          <div>
+            <div class="now-label">Current focus · April 2026</div>
+            <div class="now-text">
+              Operating an ERP-backed <em>replenishment decision engine</em> across 2,000+ SKUs at Shure Hospitality — 96% service levels, 91% ordering accuracy, and shifting planning from reactive to preventative one exception rule at a time.
+            </div>
+          </div>
+          <div class="now-time">
+            <span class="bigtime" id="bigtime">—:—</span>
+            <span id="biglocale">Local time</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="height:120px;"></div>
+  </section>
+
+  <!-- Work -->
+  <section class="panel" id="panel-work">
+    <div class="shell section">
+      <div class="section-head reveal">
+        <h2>Selected <em>work</em>.</h2>
+        <p class="head-kicker">Two live systems in production and an ITGC remediation program. Every number here is measured, not modelled.</p>
+      </div>
+
+      <div class="projects">
+
+        <article class="project reveal" data-delay="1">
+          <div>
+            <div class="project-num">
+              <span>Project 01</span>
+              <span class="tag">Automation · Planning</span>
+              <span>2025 — Present</span>
+            </div>
+            <h3>Autonomous inventory replenishment &amp; planning system.</h3>
+            <p>ERP-backed decision engine combining demand signals, inventory positions, vendor constraints and execution controls — inactive customers, critical SKUs, new-customer ramps. Consolidates data out of NetSuite, runs the replenishment math in Python, and writes <span data-po="plural">POs</span> back. Retired a stack of manual workflows across 2,000+ SKUs.</p>
+            <div class="project-metrics">
+              <div class="project-metric"><div class="val"><em>$400K</em></div><div class="lbl">Annual savings</div></div>
+              <div class="project-metric"><div class="val">96%</div><div class="lbl">Service level</div></div>
+              <div class="project-metric"><div class="val">91%</div><div class="lbl">Order accuracy</div></div>
+              <div class="project-metric"><div class="val"><em>−67%</em></div><div class="lbl">Planner effort</div></div>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">NetSuite</span>
+              <span class="project-tag">Python</span>
+              <span class="project-tag">SQL</span>
+              <span class="project-tag">API integration</span>
+              <span class="project-tag">Exception rules</span>
+            </div>
+          </div>
+          <div class="project-visual">
+            <!-- Replenishment loop -->
+            <svg viewBox="0 0 260 200" width="100%" style="max-width:240px;">
+              <g fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="30" y="30" width="60" height="34" rx="4"/>
+                <rect x="170" y="30" width="60" height="34" rx="4"/>
+                <rect x="30" y="136" width="60" height="34" rx="4"/>
+                <rect x="170" y="136" width="60" height="34" rx="4"/>
+                <path d="M90 47 L170 47" stroke-dasharray="3 3"/>
+                <path d="M200 64 L200 136" stroke-dasharray="3 3"/>
+                <path d="M170 153 L90 153" stroke-dasharray="3 3"/>
+                <path d="M60 136 L60 64" stroke-dasharray="3 3"/>
+                <circle cx="130" cy="100" r="22" stroke-width="1.2"/>
+              </g>
+              <g font-family="monospace" font-size="7.5" fill="currentColor" text-anchor="middle">
+                <text x="60" y="51">Demand</text>
+                <text x="200" y="51">Inventory</text>
+                <text x="200" y="157">Vendors</text>
+                <text x="60" y="157">Exec ctrl</text>
+                <text x="130" y="96">engine</text>
+                <text x="130" y="107" font-size="6.5" opacity="0.7">py · sql</text>
+              </g>
+              <circle cx="90" cy="47" r="2" fill="#4A8F7A"><animate attributeName="r" values="1.5;3;1.5" dur="2.4s" repeatCount="indefinite"/></circle>
+              <circle cx="200" cy="64" r="2" fill="#4A8F7A"><animate attributeName="r" values="1.5;3;1.5" dur="2.4s" begin="-0.6s" repeatCount="indefinite"/></circle>
+              <circle cx="170" cy="153" r="2" fill="#4A8F7A"><animate attributeName="r" values="1.5;3;1.5" dur="2.4s" begin="-1.2s" repeatCount="indefinite"/></circle>
+              <circle cx="60" cy="136" r="2" fill="#4A8F7A"><animate attributeName="r" values="1.5;3;1.5" dur="2.4s" begin="-1.8s" repeatCount="indefinite"/></circle>
+            </svg>
+          </div>
+          <div class="project-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 15 L15 5 M8 5 H15 V12" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          </div>
+        </article>
+
+        <article class="project reveal" data-delay="2">
+          <div>
+            <div class="project-num">
+              <span>Project 02</span>
+              <span class="tag">Automation · Finance Ops</span>
+              <span>2025</span>
+            </div>
+            <h3>Automated payables risk &amp; cash-flow visibility system.</h3>
+            <p>ERP-driven payables monitor that surfaces overdue exposure and prioritises payments before they become fire drills. Replaces manual <span data-po="singular">PO</span> tracking with 7-day risk visibility; feeds buyer–finance coordination and prevents the missed-payment calls that nobody wants on a Friday.</p>
+            <div class="project-metrics">
+              <div class="project-metric"><div class="val"><em>0</em></div><div class="lbl">Missed payments</div></div>
+              <div class="project-metric"><div class="val">7d</div><div class="lbl">Risk horizon</div></div>
+              <div class="project-metric"><div class="val"><em>−30%</em></div><div class="lbl">Reactive buying</div></div>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">NetSuite</span>
+              <span class="project-tag">Apps Script</span>
+              <span class="project-tag">Risk alerts</span>
+              <span class="project-tag">Cash-flow planning</span>
+            </div>
+          </div>
+          <div class="project-visual">
+            <!-- Risk timeline bars -->
+            <svg viewBox="0 0 260 200" width="100%" style="max-width:240px;">
+              <g stroke="currentColor" stroke-width="0.5" opacity="0.3">
+                <line x1="30" y1="180" x2="240" y2="180"/>
+                <line x1="30" y1="40" x2="30" y2="180"/>
+              </g>
+              <g font-family="monospace" font-size="7" fill="currentColor" opacity="0.6">
+                <text x="30" y="195">D0</text><text x="70" y="195">D2</text><text x="110" y="195">D4</text>
+                <text x="150" y="195">D6</text><text x="190" y="195">D8</text><text x="230" y="195">D10</text>
+              </g>
+              <rect x="34" y="150" width="30" height="24" rx="2" fill="#4A8F7A" opacity="0.9"/>
+              <rect x="70" y="130" width="34" height="44" rx="2" fill="#4A8F7A" opacity="0.7"/>
+              <rect x="108" y="100" width="36" height="74" rx="2" fill="currentColor" opacity="0.55"/>
+              <rect x="148" y="70" width="34" height="104" rx="2" fill="currentColor" opacity="0.7"/>
+              <rect x="184" y="50" width="34" height="124" rx="2" fill="#A31B00" opacity="0.85"/>
+              <line x1="150" y1="40" x2="150" y2="180" stroke="#A31B00" stroke-width="1" stroke-dasharray="2 3"/>
+              <text x="154" y="48" font-family="monospace" font-size="7" fill="#A31B00">risk →</text>
+            </svg>
+          </div>
+          <div class="project-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 15 L15 5 M8 5 H15 V12" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          </div>
+        </article>
+
+        <article class="project reveal" data-delay="3">
+          <div>
+            <div class="project-num">
+              <span>Project 03</span>
+              <span class="tag">Program Management · ITGC</span>
+              <span>2022 — 2023</span>
+            </div>
+            <h3>Enterprise system risk remediation across multi-client ITGC.</h3>
+            <p>At Deloitte: evaluated access controls, system configurations, ERP data paths and change controls under ITGC frameworks across IT and industrial environments. Led cross-functional remediation — coordinating IT security and application teams — and automated risk reporting with Excel pipelines and structured extracts.</p>
+            <div class="project-metrics">
+              <div class="project-metric"><div class="val"><em>−22%</em></div><div class="lbl">Operational risk</div></div>
+              <div class="project-metric"><div class="val">+30%</div><div class="lbl">Remediation speed</div></div>
+              <div class="project-metric"><div class="val">+40%</div><div class="lbl">Reporting accuracy</div></div>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">ITGC</span>
+              <span class="project-tag">SAP</span>
+              <span class="project-tag">Change control</span>
+              <span class="project-tag">Stakeholder mgmt</span>
+            </div>
+          </div>
+          <div class="project-visual">
+            <!-- Remediation gantt -->
+            <svg viewBox="0 0 260 200" width="100%" style="max-width:240px;">
+              <g font-family="monospace" font-size="7" fill="currentColor" opacity="0.7">
+                <text x="10" y="32">Assess</text>
+                <text x="10" y="62">Findings</text>
+                <text x="10" y="92">Plan</text>
+                <text x="10" y="122">Remed.</text>
+                <text x="10" y="152">Verify</text>
+                <text x="10" y="182">Close</text>
+              </g>
+              <g stroke="currentColor" stroke-width="0.5" opacity="0.25">
+                <line x1="50" y1="28" x2="250" y2="28"/>
+                <line x1="50" y1="58" x2="250" y2="58"/>
+                <line x1="50" y1="88" x2="250" y2="88"/>
+                <line x1="50" y1="118" x2="250" y2="118"/>
+                <line x1="50" y1="148" x2="250" y2="148"/>
+                <line x1="50" y1="178" x2="250" y2="178"/>
+              </g>
+              <rect x="50" y="22" width="80" height="12" rx="2" fill="currentColor"/>
+              <rect x="90" y="52" width="100" height="12" rx="2" fill="currentColor" opacity="0.82"/>
+              <rect x="120" y="82" width="90" height="12" rx="2" fill="currentColor" opacity="0.7"/>
+              <rect x="80" y="112" width="150" height="12" rx="2" fill="currentColor" opacity="0.55"/>
+              <rect x="160" y="142" width="80" height="12" rx="2" fill="currentColor" opacity="0.45"/>
+              <rect x="232" y="172" width="12" height="12" rx="2" fill="#4A8F7A"/>
+            </svg>
+          </div>
+          <div class="project-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 15 L15 5 M8 5 H15 V12" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="panel" id="panel-about">
+    <div class="shell section">
+      <div class="section-head reveal">
+        <h2>A short <em>bio</em>.</h2>
+        <p class="head-kicker">Mechanical engineer by training, supply chain analyst by trade, automation-first by conviction.</p>
+      </div>
+
+      <div class="about-cards">
+        <article class="about-card about-card--bio reveal" data-delay="1">
+          <div class="label">01 · Origin</div>
+          <p>A <em>systems thinker</em> who found his way from mechanical engineering in Mumbai to building ERP-connected planning pipelines in Los Angeles.</p>
+        </article>
+
+        <article class="about-card about-card--bio reveal" data-delay="2">
+          <div class="label">02 · Approach</div>
+          <p>Take a planning problem being solved with twelve open tabs and a shared spreadsheet, and <strong>turn it into a pipeline that runs itself</strong>. Exception-driven, explainable, and a lot less stressful on a Monday.</p>
+        </article>
+
+        <article class="about-card about-card--bio reveal" data-delay="3">
+          <div class="label">03 · Off-hours</div>
+          <p>Reading operations research, tinkering with small automations in Python or Apps Script, and mentoring students through ERP coursework — same way I learned it.</p>
+        </article>
+
+        <article class="about-card reveal" data-delay="4">
+          <div class="label">Education</div>
+          <ul>
+            <li><span>MS Engineering Mgmt · USC</span><span class="meta">2025</span></li>
+            <li><span>BE Mechanical · Mumbai Univ.</span><span class="meta">2022</span></li>
+          </ul>
+        </article>
+
+        <article class="about-card reveal" data-delay="5">
+          <div class="label">Coursework</div>
+          <ul>
+            <li><span>Enterprise-Wide Info Systems</span><span class="meta">A</span></li>
+            <li><span>Engineering Project Mgmt</span><span class="meta">A</span></li>
+            <li><span>Economic Analysis of Projects</span><span class="meta">A</span></li>
+          </ul>
+        </article>
+
+        <article class="about-card reveal" data-delay="6">
+          <div class="label">Tooling</div>
+          <ul>
+            <li><span>NetSuite · SAP S/4HANA</span><span class="meta">ERP</span></li>
+            <li><span>Python · SQL · Apps Script</span><span class="meta">automation</span></li>
+            <li><span>Excel · Tableau</span><span class="meta">analytics</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="panel" id="panel-experience">
+    <div class="shell section">
+      <div class="section-head reveal">
+        <h2>The <em>working</em> résumé.</h2>
+        <p class="head-kicker">Three roles across consulting, hospitality supply chain, and graduate ERP teaching.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-row reveal" data-delay="1">
+          <div class="when"><span class="year">Mar 2025 — Now</span>Present</div>
+          <div class="what">
+            <div class="role">Supply Chain Analyst</div>
+            <div class="company">Shure Hospitality &amp; Wholesale · Los Angeles</div>
+            <div class="desc">Own and operate the inventory planning and ordering platform across 2,000+ SKUs. Designed ERP-connected replenishment, built exception-driven monitoring via API integration, and installed procurement policies (MOQs, lead-time assumptions, vendor activity).</div>
+            <div class="wins">
+              <span>$400K savings</span><span>96% service level</span><span>90% fewer backorders</span><span>−38% past-due</span><span>−22% expedites</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-row reveal" data-delay="2">
+          <div class="when"><span class="year">Jul 2022 — Jul 2023</span>1 yr</div>
+          <div class="what">
+            <div class="role">Consultant</div>
+            <div class="company">Deloitte · Mumbai</div>
+            <div class="desc">Assessed enterprise system reliability across IT and industrial environments under ITGC frameworks. Led cross-functional remediation with IT security and application teams; automated risk reporting with Excel pipelines and structured extracts.</div>
+            <div class="wins">
+              <span>−22% operational risk</span><span>+30% remediation</span><span>+40% reporting accuracy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-row reveal" data-delay="3">
+          <div class="when"><span class="year">Jan — May 2025</span>Semester</div>
+          <div class="what">
+            <div class="role">Graduate Teaching Assistant</div>
+            <div class="company">University of Southern California · Los Angeles</div>
+            <div class="desc">Managed ERP-based supply chain project cycles for a 60-student MBA cohort — MRP, MPS, <span data-po="plural">POs</span>, requisitions, payables, receivables, SAP sales analysis. Designed NetSuite and Tableau assignments; partnered with faculty to resolve configuration gaps.</div>
+            <div class="wins">
+              <span>+60% completion accuracy</span><span>−21% issue turnaround</span><span>−13% system blockers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head reveal" style="margin-top:120px;">
+        <h2>What I bring to a <em>team</em>.</h2>
+        <p class="head-kicker">Three pillars I organise work around — and the specific muscles inside each.</p>
+      </div>
+
+      <div class="skills-wrap">
+        <div class="skill-col reveal" data-delay="1">
+          <div class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h4>Supply Chain &amp; Planning</h4>
+          <div class="desc">Inventory planning, replenishment, forecasting, vendor management.</div>
+          <ul>
+            <li><span>Inventory &amp; replenishment</span><span class="level">Expert</span></li>
+            <li><span>Demand forecasting</span><span class="level">Expert</span></li>
+            <li><span>Vendor management</span><span class="level">Advanced</span></li>
+            <li><span>Lead-time analysis</span><span class="level">Advanced</span></li>
+          </ul>
+        </div>
+
+        <div class="skill-col reveal" data-delay="2">
+          <div class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 3 L4 12 L8 21 M16 3 L20 12 L16 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8 L14 8 M10 12 L14 12 M10 16 L14 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+          <h4>Systems &amp; Automation</h4>
+          <div class="desc">ERP-connected pipelines, API integration, workflow automation.</div>
+          <ul>
+            <li><span>NetSuite · SAP S/4HANA</span><span class="level">Advanced</span></li>
+            <li><span>Python · Apps Script</span><span class="level">Advanced</span></li>
+            <li><span>API integration</span><span class="level">Advanced</span></li>
+            <li><span>Exception workflows</span><span class="level">Expert</span></li>
+          </ul>
+        </div>
+
+        <div class="skill-col reveal" data-delay="3">
+          <div class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h4>Program &amp; Analytics</h4>
+          <div class="desc">Cross-functional delivery, KPI dashboards, decision support.</div>
+          <ul>
+            <li><span>Stakeholder management</span><span class="level">Advanced</span></li>
+            <li><span>Change management</span><span class="level">Advanced</span></li>
+            <li><span>SQL · KPI dashboards</span><span class="level">Advanced</span></li>
+            <li><span>Root-cause analysis</span><span class="level">Expert</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="panel" id="panel-contact">
+    <div class="shell contact">
+      <div class="reveal">
+        <h2>Let's <em>build</em> something.</h2>
+        <p class="contact-lede">I reply within a day. The short version of what I'm up for: <strong>Supply Chain Manager</strong>, <strong>Program Manager</strong>, or <strong>Project Manager</strong> roles at companies that want their ERP to actually work for them.</p>
+      </div>
+      <div class="contact-row">
+        <div class="contact-item reveal" data-delay="1">
+          <div class="label">Email</div>
+          <a href="mailto:aspurand1@gmail.com">
+            <span>aspurand1@gmail.com</span>
+            <span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M5 15 L15 5 M8 5 H15 V12" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>
+          </a>
+        </div>
+        <div class="contact-item reveal" data-delay="2">
+          <div class="label">LinkedIn</div>
+          <a href="https://linkedin.com/in/adityapurandare1" target="_blank" rel="noopener">
+            /in/adityapurandare1
+            <span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M5 15 L15 5 M8 5 H15 V12" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>
+          </a>
+        </div>
+        <div class="contact-item reveal" data-delay="3">
+          <div class="label">Phone</div>
+          <a href="tel:+12134148697">
+            +1 (213) 414-8697
+            <span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M5 15 L15 5 M8 5 H15 V12" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="shell">
+      <span>© 2026 · Aditya Purandare</span>
+      <span>Built with care · try ↑↑↓↓←→←→BA</span>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="tdot"></span>
+  <span id="toast-msg">Shipment delivered.</span>
+</div>
+
+<script>
+(function () {
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  function armReveals(root) {
+    (root || document).querySelectorAll('.reveal').forEach(function (el) {
+      if (el.classList.contains('in')) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) {
+        el.classList.add('in'); el.style.opacity='1'; el.style.transform='translateY(0)';
+      } else observer.observe(el);
+    });
+  }
+
+  var tabs = document.querySelectorAll('.tab');
+  var indicator = document.getElementById('tab-ind');
+  var panels = {
+    overview: document.getElementById('panel-overview'),
+    work: document.getElementById('panel-work'),
+    about: document.getElementById('panel-about'),
+    experience: document.getElementById('panel-experience'),
+    contact: document.getElementById('panel-contact'),
+  };
+  function positionIndicator(el) {
+    if (!el || !indicator) return;
+    indicator.style.left = el.offsetLeft + 'px';
+    indicator.style.width = el.offsetWidth + 'px';
+    if (indicator.getAnimations) { try { indicator.getAnimations().forEach(function(a){a.finish();}); } catch(e){} }
+  }
+  function activate(name) {
+    tabs.forEach(function (t) {
+      var on = t.dataset.panel === name;
+      t.classList.toggle('is-active', on);
+      if (on) positionIndicator(t);
+    });
+    Object.keys(panels).forEach(function (k) { panels[k].classList.toggle('is-visible', k === name); });
+    requestAnimationFrame(function () { armReveals(panels[name]); });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { activate(t.dataset.panel); }); });
+  window.addEventListener('load', function () { positionIndicator(document.querySelector('.tab.is-active')); armReveals(); });
+  window.addEventListener('resize', function () { positionIndicator(document.querySelector('.tab.is-active')); });
+  armReveals();
+  setTimeout(function () { positionIndicator(document.querySelector('.tab.is-active')); armReveals(); }, 120);
+
+  window.addEventListener('scroll', function () {
+    document.getElementById('topbar').classList.toggle('is-scrolled', window.scrollY > 8);
+    armReveals();
+  }, { passive: true });
+
+  // cursor halo
+  var halo = document.getElementById('halo');
+  var tx = innerWidth/2, ty = innerHeight/2, cx = tx, cy = ty;
+  addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; halo.style.opacity = '1'; });
+  addEventListener('pointerleave', function () { halo.style.opacity = '0'; });
+  (function loop() {
+    cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+    halo.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)';
+    requestAnimationFrame(loop);
+  })();
+
+  // type rotator
+  var rotor = document.getElementById('rotor');
+  var words = ['replenishment', 'forecasts', 'workflows', 'dashboards'];
+  var wi = 0, ci = words[0].length, deleting = true;
+  function tick() {
+    var word = words[wi];
+    if (!deleting) {
+      ci++; rotor.textContent = word.slice(0, ci);
+      if (ci === word.length) { deleting = true; setTimeout(tick, 1600); return; }
+      setTimeout(tick, 70 + Math.random() * 50);
+    } else {
+      ci--; rotor.textContent = word.slice(0, ci);
+      if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; setTimeout(tick, 260); return; }
+      setTimeout(tick, 34);
+    }
+  }
+  setTimeout(tick, 1200);
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function updateClock() {
+    var d = new Date();
+    var lc = document.getElementById('localclock');
+    var bt = document.getElementById('bigtime');
+    var bl = document.getElementById('biglocale');
+    if (lc) lc.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    if (bt) bt.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    if (bl) { try { var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; bl.textContent = tz.split('/').pop().replace(/_/g,' ') || 'Your local'; } catch(e){} }
+  }
+  updateClock(); setInterval(updateClock, 1000);
+
+  // theme toggle
+  var themeBtn = document.getElementById('themeToggle');
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch(e){}
+  }
+  var saved = null; try { saved = localStorage.getItem('theme'); } catch(e){}
+  applyTheme(saved || 'light');
+  themeBtn.addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(cur === 'light' ? 'dark' : 'light');
+  });
+
+  // easter eggs
+  var KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  var idx = 0;
+  var toast = document.getElementById('toast'), tmsg = document.getElementById('toast-msg');
+  function showToast(m) { tmsg.textContent = m; toast.classList.add('show'); clearTimeout(showToast._t); showToast._t = setTimeout(function(){ toast.classList.remove('show'); }, 3200); }
+  addEventListener('keydown', function (e) {
+    var want = KONAMI[idx];
+    if (e.key === want || (e.key && e.key.toLowerCase() === want)) {
+      idx++;
+      if (idx === KONAMI.length) { idx = 0; showToast('Shipment delivered. Thanks for paying attention.'); document.documentElement.animate([{filter:'invert(0)'},{filter:'invert(1)'},{filter:'invert(0)'}],{duration:420}); }
+    } else idx = (e.key === KONAMI[0]) ? 1 : 0;
+  });
+  var dc = 0; document.querySelector('.brand .brand-dot').addEventListener('click', function () {
+    dc++; if (dc >= 3) { dc = 0; showToast('Operations status: nominal. Go get some coffee.'); }
+  });
+
+  // ---- Tweaks ----
+  var TWEAKS = /*EDITMODE-BEGIN*/{
+    "expandPO": true
+  }/*EDITMODE-END*/;
+
+  function applyPO(expand) {
+    document.querySelectorAll('[data-po]').forEach(function (el) {
+      var kind = el.getAttribute('data-po');
+      if (kind === 'plural') el.textContent = expand ? 'Purchase Orders' : 'POs';
+      else el.textContent = expand ? 'Purchase Order' : 'PO';
+    });
+  }
+  applyPO(TWEAKS.expandPO);
+
+  // Tweaks panel
+  var panelEl = null;
+  function buildPanel() {
+    if (panelEl) return panelEl;
+    panelEl = document.createElement('div');
+    panelEl.className = 'tweaks-panel';
+    panelEl.innerHTML = '<div class="tp-head"><span>Tweaks</span><button class="tp-close" aria-label="Close">×</button></div>' +
+      '<div class="tp-row">' +
+        '<div class="tp-label"><div class="tp-title">Expand “PO” → “Purchase Order”</div><div class="tp-hint">Spells out the acronym across the page.</div></div>' +
+        '<label class="tp-switch"><input type="checkbox" id="tp-expandPO"' + (TWEAKS.expandPO ? ' checked' : '') + '><span class="tp-track"><span class="tp-thumb"></span></span></label>' +
+      '</div>';
+    document.body.appendChild(panelEl);
+    panelEl.querySelector('.tp-close').addEventListener('click', function () {
+      panelEl.classList.remove('open');
+      try { window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*'); } catch (e) {}
+    });
+    panelEl.querySelector('#tp-expandPO').addEventListener('change', function (e) {
+      TWEAKS.expandPO = !!e.target.checked;
+      applyPO(TWEAKS.expandPO);
+      try { window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { expandPO: TWEAKS.expandPO } }, '*'); } catch (err) {}
+    });
+    return panelEl;
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type === '__activate_edit_mode') { buildPanel().classList.add('open'); }
+    else if (d.type === '__deactivate_edit_mode') { if (panelEl) panelEl.classList.remove('open'); }
+  });
+  try { window.parent.postMessage({ type: '__edit_mode_available' }, '*'); } catch (e) {}
+})();
+</script>
+
+</body>
+</html>
